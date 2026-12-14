@@ -6,6 +6,43 @@
     <title>Plant Nursary</title>
 </head>
 <body>
-    <h1>Plant Nursary</h1>
+<header>
+    <h1>🌿 Green Haven Plant Nursery</h1>
+    <p>Select & Order Your Favorite Plants Online</p>
+</header>
+
+<div class="container">
+    <!-- Search & Filter Controls -->
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search plant by name..." onkeyup="filterPlants()">
+        <select id="categoryFilter" class="filter-box" onchange="filterPlants()">
+            <option value="All">All Categories</option>
+            <option value="Indoor">Indoor Plants</option>
+            <option value="Outdoor">Outdoor Plants</option>
+            <option value="Flowering">Flowering Plants</option>
+            <option value="Succulent">Succulents</option>
+        </select>
+    </div>
+
+    <!-- Plant Grid -->
+    <div class="plant-grid" id="plantGrid"></div>
+
+    <!-- Shopping Cart Section -->
+    <div class="cart-section">
+        <h2>🛒 Your Shopping Cart</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Plant Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="cartTableBody"></tbody>
+        </table>
+        <div class="total-price" id="totalPrice">Total: ₹0</div>
+    </div>
+</div>
 </body>
 </html>
