@@ -44,5 +44,101 @@
         <div class="total-price" id="totalPrice">Total: ₹0</div>
     </div>
 </div>
+<script>
+    // Plant Data List
+    const plants = [
+        { id: 1, name: "Money Plant", category: "Indoor", price: 150 },
+        { id: 2, name: "Rose Plant", category: "Flowering", price: 200 },
+        { id: 3, name: "Snake Plant", category: "Indoor", price: 250 },
+        { id: 4, name: "Aloe Vera", category: "Succulent", price: 120 },
+        { id: 5, name: "Hibiscus (Jaswand)", category: "Flowering", price: 180 },
+        { id: 6, name: "Areca Palm", category: "Outdoor", price: 350 },
+        { id: 7, name: "Jade Plant", category: "Succulent", price: 220 },
+        { id: 8, name: "Tulsi (Holy Basil)", category: "Outdoor", price: 100 }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('nurseryCart')) || [];
+
+    // Render Plants Grid
+    function renderPlants(items) {
+        const grid = document.getElementById('plantGrid');
+        grid.innerHTML = '';
+        if(items.length === 0) {
+            grid.innerHTML = '<p>No plants found matching your search.</p>';
+            return;
+        }
+        items.forEach(plant => {
+            const card = document.createElement('div');
+            card.className = 'plant-card';
+            card.innerHTML = `
+                <div>
+                    <h3>${plant.name}</h3>
+                    <span class="category">${plant.category}</span>
+                </div>
+                <div>
+                    <div class="price">₹${plant.price}</div>
+                    <button class="btn" onclick="addToCart(${plant.id})">Add to Cart</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // Filter Plants Logic
+    function filterPlants() {
+        const searchText = document.getElementById('searchInput').value.toLowerCase();
+        const selectedCategory = document.getElementById('categoryFilter').value;
+
+        const filtered = plants.filter(plant => {
+            const matchesSearch = plant.name.toLowerCase().includes(searchText);
+            const matchesCategory = selectedCategory === 'All' || plant.category === selectedCategory;
+            return matchesSearch && matchesCategory;
+        });
+
+        renderPlants(filtered);
+    }
+
+    // Add to Cart Logic
+    function addToCart(plantId) {
+        const selectedPlant = plants.find(p => p.id === plantId);
+        cart.push(selectedPlant);
+        localStorage.setItem('nurseryCart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    // Remove from Cart Logic
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        localStorage.setItem('nurseryCart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    // Render Cart & Calculate Total Price
+    function renderCart() {
+        const cartTable = document.getElementById('cartTableBody');
+        const totalPriceEl = document.getElementById('totalPrice');
+        cartTable.innerHTML = '';
+        
+        let total = 0;
+        cart.forEach((item, index) => {
+            total += item.price;
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.name}</td>
+                <td>${item.category}</td>
+                <td>₹${item.price}</td>
+                <td><button class="remove-btn" onclick="removeFromCart(${index})">Remove</button></td>
+            `;
+            cartTable.appendChild(row);
+        });
+
+        totalPriceEl.innerText = `Total: ₹${total}`;
+    }
+
+    // Initial Execution
+    renderPlants(plants);
+    renderCart();
+</script>
+
 </body>
 </html>
