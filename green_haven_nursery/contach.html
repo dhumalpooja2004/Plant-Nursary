@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Green Haven Plant Nursery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="nav-container">
+        <h2>🌿 Green Haven Plant Nursery</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Care Tips</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="admin.html">Admin</a>
+            <a href="shop.html#cart">🛒 Cart (<span class="cart-count">0</span>)</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="two-col-grid">
+        <div class="box">
+            <h2>📩 Send an Inquiry</h2>
+            <form id="inquiryForm">
+                <div style="margin-bottom:10px;">
+                    <input type="text" id="inqName" placeholder="Your Name" required>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <input type="tel" id="inqPhone" placeholder="Phone Number" required>
+                </div>
+                <div style="margin-bottom:12px;">
+                    <textarea id="inqMessage" rows="4" placeholder="Write your message or plant inquiry..." required></textarea>
+                </div>
+                <button type="submit" class="btn full-btn">Submit Inquiry</button>
+                <p id="inqStatus" class="status-msg"></p>
+            </form>
+        </div>
+
+        <div class="box">
+            <h2>📍 Nursery Address & Location</h2>
+            <p><strong>Address:</strong> Green Haven Plant Nursery, Main Road, Maharashtra</p>
+            <p><strong>Timings:</strong> 8:00 AM – 7:00 PM (Open All Days)</p>
+            <iframe
+                src="https://www.google.com/maps?q=Maharashtra,India&output=embed"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Green Haven Plant Nursery | All Rights Reserved</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+    document.getElementById("inquiryForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const statusEl = document.getElementById("inqStatus");
+        const payload = {
+            name: document.getElementById("inqName").value.trim(),
+            phone: document.getElementById("inqPhone").value.trim(),
+            message: document.getElementById("inqMessage").value.trim()
+        };
+
+        try {
+            const res = await fetch("api/inquiries.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            statusEl.innerText = data.success ? "Thank you! Your inquiry has been saved." : data.message;
+            if (data.success) this.reset();
+        } catch (err) {
+            statusEl.innerText = "Error connecting to server.";
+        }
+    });
+</script>
+</body>
+</html>
