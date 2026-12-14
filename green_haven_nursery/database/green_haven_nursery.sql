@@ -31,3 +31,13 @@ CREATE TABLE IF NOT EXISTS inquiries (
     message TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+INSERT INTO plants (name, category, price, in_stock, description) VALUES
+('Money Plant', 'Indoor', 150, 1, 'Easy-to-grow trailing vine that thrives in low to bright indirect light.'),
+('Rose Plant', 'Flowering', 200, 1, 'Classic flowering plant that prefers 4–6 hours of direct sunlight daily.'),
+('Snake Plant', 'Indoor', 250, 1, 'Low-maintenance indoor plant that tolerates low water and low light.'),
+('Aloe Vera', 'Succulent', 120, 1, 'Hardy medicinal succulent; water only after the top soil dries out.'),
+('Hibiscus (Jaswand)', 'Flowering', 180, 1, 'Vibrant flowering shrub needing bright sun and regular watering.'),
+('Areca Palm', 'Outdoor', 350, 1, 'Lush tropical palm ideal for balconies, patios, and home gardens.'),
+('Jade Plant', 'Succulent', 220, 1, 'Compact succulent with thick glossy leaves and minimal care needs.'),
+('Tulsi (Holy Basil)', 'Outdoor', 100, 1, 'Traditional aromatic herb best suited for sunny outdoor spaces.');
